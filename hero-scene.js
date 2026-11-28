@@ -6,7 +6,7 @@ function createReflections(renderer, scene) {
   const panels = [
     { color: '#e6eeff', power: 4.8, size: [3, 7], place: [-3, 3, 3] },
     { color: '#1872ff', power: 6, size: [6, 2], place: [2, 3, -4] },
-    { color: '#ff6500', power: 5.2, size: [1, 6], place: [4, -2, 1] },
+    { color: '#ff6500', power: 7, size: [1.2, 6], place: [4, -2, 2.5] },
     { color: '#b4cfff', power: 2.5, size: [5, .65], place: [-2, -2, 3] },
     { color: '#507dff', power: 3.5, size: [2, 5], place: [-3, .5, -3] },
   ];
@@ -21,12 +21,14 @@ function createReflections(renderer, scene) {
   }
 
   const generator = new THREE.PMREMGenerator(renderer);
-  scene.environment = generator.fromScene(studio, .035).texture;
+  const target = generator.fromScene(studio, .035);
+  scene.environment = target.texture;
   generator.dispose();
   studio.traverse(object => {
     object.geometry?.dispose();
     object.material?.dispose();
   });
+  return target;
 }
 
 function makeBlade(width, depth) {
@@ -46,9 +48,7 @@ function makeBlade(width, depth) {
   return blade;
 }
 
-export function createHero(canvas, queueDraw, setAvailable) {
-  const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
-  if (!context) return undefined;
+export function createHero(canvas, context, queueDraw, setAvailable) {
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setClearColor(0x081b3e, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -57,7 +57,7 @@ export function createHero(canvas, queueDraw, setAvailable) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(37, 1, .1, 50);
-  createReflections(renderer, scene);
+  let reflectionTarget = createReflections(renderer, scene);
   scene.add(new THREE.HemisphereLight(0x93b9ff, 0x081b3e, 1.15));
 
   const sculpture = new THREE.Group();
@@ -92,20 +92,24 @@ export function createHero(canvas, queueDraw, setAvailable) {
   let width = 0;
   let height = 0;
   let available = true;
+  let firstFrameAt;
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     available = false;
     setAvailable(false);
   });
   canvas.addEventListener('webglcontextrestored', () => {
-    createReflections(renderer, scene);
-    available = true;
-    setAvailable(true);
-    queueDraw();
+    try {
+      reflectionTarget.dispose();
+      reflectionTarget = createReflections(renderer, scene);
+      available = true;
+      queueDraw();
+    } catch {
+      setAvailable(false);
+    }
   });
 
   return {
-    isAvailable: () => available,
     render(scroll, pointerX, pointerY) {
       if (!available) return;
       if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
@@ -117,18 +121,22 @@ export function createHero(canvas, queueDraw, setAvailable) {
         camera.updateProjectionMatrix();
       }
 
+      const now = performance.now();
+      firstFrameAt ??= now;
+      const intro = Math.max(0, 1 - (now - firstFrameAt) / 1400) ** 3;
       const compact = width < 800;
-      camera.position.set(pointerX * .4, -pointerY * .28 + scroll * .56, (compact ? 8.9 : 7.7) - scroll * 1.15);
+      camera.position.set(pointerX * .4, -pointerY * .28 + scroll * .56, (compact ? 8.9 : 7.7) - scroll * 1.15 + intro * .55);
       camera.lookAt(0, 0, 0);
       sculpture.position.set(compact ? .67 : camera.aspect * 1.35, compact ? .72 - scroll * .3 : -.02, 0);
       sculpture.scale.setScalar(compact ? Math.max(.62, Math.min(1.0, camera.aspect * 1.25)) : 1.15);
-      sculpture.rotation.set(.15 - pointerY * .22 + scroll * .32, .22 + pointerX * .34 - scroll * .59, -.07 + scroll * .32);
+      sculpture.rotation.set(.15 - pointerY * .22 + scroll * .32, .22 + pointerX * .34 - scroll * .59 + intro * .38, -.07 + scroll * .32);
       for (const [index, piece] of pieces.entries()) {
         piece.mesh.position.z = piece.at[2] + scroll * (index - 1) * .75;
       }
       renderer.render(scene, camera);
       // The fallback covers the first render and any context loss.
       setAvailable(true);
+      return intro > 0;
     },
   };
 }

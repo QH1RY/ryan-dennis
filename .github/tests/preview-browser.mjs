@@ -29,11 +29,12 @@ async function eventually(check, message) {
 await eventually(() => driver('/status').then(status => status.ready).catch(() => false), 'WebDriver did not become ready');
 
 async function testSession(mode) {
-  const preferences = mode === 'reduced'
-    ? { 'ui.prefersReducedMotion': 1 }
-    : mode === 'blocked' ? { 'webgl.disabled': true } : {};
+  const preferences = {
+    'ui.prefersReducedMotion': mode === 'reduced' ? 1 : 0,
+    'webgl.disabled': mode === 'blocked',
+  };
   const capabilities = { browserName: browser };
-  if (browser === 'firefox') capabilities['moz:firefoxOptions'] = { args: ['-headless'], prefs: preferences };
+  if (browser === 'firefox') capabilities['moz:firefoxOptions'] = { prefs: preferences };
   const session = await driver('/session', 'POST', { capabilities: { alwaysMatch: capabilities } });
   const base = '/session/' + session.sessionId;
   const execute = (script, ...args) => driver(base + '/execute/sync', 'POST', { script, args });
@@ -56,6 +57,7 @@ async function testSession(mode) {
     assert.match(state.heading, /Think\.\s*Create\.\s*Engage\./i);
     assert.equal(state.responsive, true);
     assert.equal(state.brokenAnchors, 0);
+    await eventually(() => execute('return document.querySelector(".hero-sculpture").naturalWidth > 0'), 'Static hero artwork did not load');
 
     const hero = () => execute(`
       const stage = document.querySelector('.hero-stage');
@@ -91,7 +93,7 @@ async function testSession(mode) {
         console.log('WebGL active. Context loss and recovery:', lossSupported ? 'passed' : 'extension unavailable');
       } else {
         assert.equal((await hero()).fallback, true);
-        console.log('WebGL unavailable in runner. Static fallback passed.');
+        console.log('Static fallback passed.', { webglAvailable: supported, reducedMotion: state.reduced });
       }
     }
 

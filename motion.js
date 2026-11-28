@@ -7,6 +7,7 @@
   const progress = document.querySelector('.progress');
   const hero = document.querySelector('.hero');
   const stage = document.querySelector('.hero-stage');
+  const canvas = stage.querySelector('canvas');
   const journey = document.querySelector('.journey');
   const journeyWindow = journey.querySelector('.journey-window');
   const chapterTrack = journey.querySelector('.chapters');
@@ -14,7 +15,7 @@
   const mobileNav = document.querySelector('.mobile-nav');
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = [...nav.querySelectorAll('a')];
-  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset-watermark,.project-photo')];
+  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset,.project-photo')];
   let paused = false;
   let framePending = false;
   let heroRenderer;
@@ -41,8 +42,13 @@
     if (!motionAllowed()) return;
 
     const heroRect = hero.getBoundingClientRect();
-    if (heroRenderer && heroRect.bottom > 0) {
-      heroRenderer.render(clamp(-heroRect.top / heroRect.height), pointerX, pointerY);
+    if (heroRenderer && heroRect.bottom > 0 && heroRect.top < viewport) {
+      try {
+        if (heroRenderer.render(clamp(-heroRect.top / heroRect.height), pointerX, pointerY)) queueDraw();
+      } catch {
+        stage.removeAttribute('data-renderer');
+        heroRenderer = undefined;
+      }
     }
 
     const journeyRect = journey.getBoundingClientRect();
@@ -57,9 +63,6 @@
       const rect = visual.getBoundingClientRect();
       const position = (rect.top + rect.height * .5) / viewport;
       visual.style.setProperty('--move', clamp((.58 - position) * 2.1, -1, 1));
-      if (visual.matches('.case-frame')) {
-        visual.style.setProperty('--cut', clamp((position - .69) * 1.7) * 65);
-      }
     }
   }
 
@@ -79,11 +82,9 @@
       chapterTrack.style.removeProperty('--journey-offset');
       for (const visual of visuals) {
         visual.style.removeProperty('--move');
-        visual.style.removeProperty('--cut');
       }
       stage.removeAttribute('data-renderer');
     } else {
-      if (heroRenderer?.isAvailable()) stage.dataset.renderer = 'webgl';
       if (!heroRenderer) loadHero();
     }
     queueDraw();
@@ -94,8 +95,14 @@
     if (heroRequested) return;
     heroRequested = true;
     try {
+      const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+      if (!context) return;
       const { createHero } = await import('./hero-scene.js');
-      heroRenderer = createHero(stage.querySelector('canvas'), queueDraw, available => {
+      if (!motionAllowed()) {
+        heroRequested = false;
+        return;
+      }
+      heroRenderer = createHero(canvas, context, queueDraw, available => {
         if (available && motionAllowed()) stage.dataset.renderer = 'webgl';
         else stage.removeAttribute('data-renderer');
       });
