@@ -74,6 +74,11 @@
 
   function updateMotion() {
     const enabled = motionAllowed();
+    const changing = root.classList.contains('motion-enabled') !== enabled;
+    const anchor = changing && scrollY > 0
+      ? document.elementFromPoint(innerWidth * .5, innerHeight * .44)?.closest('section')
+      : null;
+    const previousTop = anchor?.getBoundingClientRect().top;
     root.classList.toggle('motion-enabled', enabled);
     toggle.hidden = preference.matches;
     toggle.setAttribute('aria-pressed', String(paused));
@@ -86,6 +91,10 @@
       stage.removeAttribute('data-renderer');
     } else {
       if (!heroRenderer) loadHero();
+    }
+    if (anchor && Number.isFinite(previousTop)) {
+      const shift = anchor.getBoundingClientRect().top - previousTop;
+      if (shift) scrollBy(0, shift);
     }
     queueDraw();
   }
@@ -113,14 +122,8 @@
   }
 
   toggle.addEventListener('click', () => {
-    const anchor = document.elementFromPoint(innerWidth * .5, innerHeight * .44)?.closest('section');
-    const previousTop = anchor?.getBoundingClientRect().top;
     paused = !paused;
     updateMotion();
-    if (anchor && Number.isFinite(previousTop)) {
-      const shift = anchor.getBoundingClientRect().top - previousTop;
-      if (shift) scrollBy(0, shift);
-    }
   });
   preference.addEventListener('change', updateMotion);
   addEventListener('scroll', queueDraw, { passive: true });

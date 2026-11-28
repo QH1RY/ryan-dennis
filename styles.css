@@ -19,6 +19,7 @@
 [hidden] {display:none!important}
 html {scroll-padding-top:calc(var(--header) + 1rem)}
 body {margin:0;background:var(--ice);color:var(--navy);font:1rem/1.65 Arial,Helvetica,sans-serif}
+main {overflow-x:clip}
 a {color:inherit;text-underline-offset:.32em}
 button,summary {cursor:pointer}
 button {font:inherit}
@@ -71,7 +72,7 @@ h1 span:nth-child(3) {color:#ff873f}
 .section h2 {font-size:clamp(2.55rem,6.5vw,6.6rem);line-height:.94;letter-spacing:-.062em;max-width:15ch;text-wrap:balance}
 .section h3 {font-size:clamp(1.55rem,3vw,2.9rem);line-height:1.06;letter-spacing:-.045em}
 .section-intro,.prose {max-width:64ch}
-.two-col,.case-study,.mindset-grid,.ideas-layout,.connect-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,6vw,6rem);align-items:start}
+.two-col,.case-study,.mindset-grid,.ideas-layout,.connect-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.6rem,6vw,6rem);align-items:start}
 #about .prose {padding-top:1.1rem;border-top:3px solid var(--blue)}
 .profile-photo {display:block;width:min(100%,16rem);height:auto;margin-top:2rem;background:#dce6ff;border-radius:46% 46% 1rem 1rem;box-shadow:1.15rem 1.15rem 0 #b2cbff}
 .journey,.connect {background:var(--navy);color:var(--ice)}
@@ -111,7 +112,7 @@ h1 span:nth-child(3) {color:#ff873f}
 .experiment-message button:hover {background:#a6bfff;color:var(--navy)}
 blockquote {max-width:33ch;margin:2.5rem 0 0;padding-left:1.25rem;border-left:4px solid var(--orange);font-weight:800;font-size:clamp(1.3rem,2.6vw,2.45rem);line-height:1.2}
 .business-grid {display:grid;gap:clamp(1rem,3vw,3rem);margin-top:2rem}
-.business-card {display:grid;grid-template-columns:1.2fr 1fr;column-gap:clamp(1rem,5vw,5rem);align-content:center;background:linear-gradient(145deg,#e9efff,#dbe7ff);padding:.65rem clamp(1rem,4vw,4rem) .65rem .65rem;overflow:hidden;border:1px solid #a6bfff67;border-radius:clamp(1.25rem,4vw,4rem) 1.1rem 3rem 1.1rem}
+.business-card {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(1rem,5vw,5rem);align-content:center;background:linear-gradient(145deg,#e9efff,#dbe7ff);padding:.65rem clamp(1rem,4vw,4rem) .65rem .65rem;overflow:hidden;border:1px solid #a6bfff67;border-radius:clamp(1.25rem,4vw,4rem) 1.1rem 3rem 1.1rem}
 .business-card>*:not(.brand-motion) {grid-column:2}
 .business-year {padding-top:1.5rem}
 .business-card>a {padding-bottom:1.5rem;font-weight:800;width:fit-content}

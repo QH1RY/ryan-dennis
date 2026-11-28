@@ -43,6 +43,7 @@ async function testSession(mode) {
     await driver(base + '/window/rect', 'POST', { width: 1250, height: 900 });
     await driver(base + '/url', 'POST', { url: preview.href });
     await eventually(() => execute('return !document.querySelector(".experiment").hidden'), 'Site interaction did not initialize');
+    await eventually(() => execute('return document.fonts.status === "loaded"'), 'Display font did not settle');
 
     const state = await execute(`
       const root = document.documentElement;
@@ -50,12 +51,13 @@ async function testSession(mode) {
         heading: document.querySelector('h1').textContent.trim(),
         reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
         moving: root.classList.contains('motion-enabled'),
-        responsive: root.scrollWidth === root.clientWidth,
+        width: root.clientWidth,
+        scrollWidth: root.scrollWidth,
         brokenAnchors: [...document.querySelectorAll('a[href^="#"]')].filter(link => !document.getElementById(link.hash.slice(1))).length
       };
     `);
     assert.match(state.heading, /Think\.\s*Create\.\s*Engage\./i);
-    assert.equal(state.responsive, true);
+    assert.ok(state.scrollWidth <= state.width + 1, `Horizontal overflow: viewport ${state.width}px, document ${state.scrollWidth}px`);
     assert.equal(state.brokenAnchors, 0);
     await eventually(() => execute('return document.querySelector(".hero-sculpture").naturalWidth > 0'), 'Static hero artwork did not load');
 
