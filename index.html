@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://ryandennis.co.uk/" />
   <meta property="og:site_name" content="Ryan Dennis" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#004B8D" />
+  <meta name="theme-color" content="#081B3E" />
   <link rel="stylesheet" href="styles.css" /><script src="motion.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
@@ -113,7 +113,7 @@
   }
   </script>
 </head>
-<body><a class="skip" href="#about">Skip to content</a><div class="progress" aria-hidden="true"></div>
+<body><a class="skip" href="#about">Skip to content</a><div class="progress" aria-hidden="true"></div><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="Ryan Dennis home">RYAN <span>DENNIS</span></a>
@@ -128,7 +128,7 @@
   </header>
 
   <main id="top">
-    <section class="hero"><div class="opening-grid" aria-hidden="true"></div><div class="opening-wipe" aria-hidden="true"></div>
+    <section class="hero"><div class="opening-grid" aria-hidden="true"></div><span class="hero-watermark" aria-hidden="true">RD.</span>
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Entrepreneur · Brand Engagement · Experiential</p>
@@ -141,7 +141,7 @@
           </div>
         </div>
         <aside class="hero-card" aria-label="Ryan Dennis profile summary">
-          <div class="portrait"><img src="assets/ryan-dennis-profile.webp" alt="Ryan Dennis"><canvas id="orbit" aria-hidden="true"></canvas><span class="portrait-label">01 / HUMAN FIRST</span></div><div class="accent-line"></div>
+          <div class="motion-stage" aria-hidden="true"><div class="stage-grid"></div><div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div><div class="stage-orbit orbit-c"></div><div class="stage-core"><span>HUMAN</span><strong>01</strong><span>ENGAGEMENT</span></div><div class="stage-float float-a">ATTENTION <b>↗</b></div><div class="stage-float float-b">INTERACTION <b>+</b></div><div class="stage-float float-c">IMPACT <b>◎</b></div><div class="stage-scan"></div><span class="stage-caption">RD / EXPERIENCE IN MOTION</span></div><div class="accent-line"></div>
           <p class="quote">“A photo booth is equipment. A photo experience is a journey.”</p>
           <dl class="stats">
             <div><dt>20+</dt><dd>years in sales & marketing</dd></div>
@@ -152,7 +152,7 @@
       </div>
     </section>
 
-    <div class="ticker" aria-label="Attention, engagement, impact"><div aria-hidden="true">ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ </div></div><section id="about" class="section">
+    <div class="ticker" aria-label="Attention, engagement, impact"><div aria-hidden="true"><span>ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ </span><span>ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ </span></div></div><section id="about" class="section">
       <div class="container two-col">
         <div>
           <p class="eyebrow">About Ryan</p>
@@ -184,21 +184,21 @@
       <div class="container">
         <p class="eyebrow">Businesses</p>
         <h2 class="section-title">Three businesses. One thread: engagement.</h2>
-        <div class="business-grid">
+        <div class="business-grid cinema-business">
           <article class="business-card">
-            <p class="business-year">Founded 2014</p>
+            <div class="brand-motion photo-motion" aria-hidden="true"><i></i><i></i><i></i><b>01</b></div><p class="business-year">Founded 2014</p>
             <h3>Photobooths London</h3>
             <p>Corporate photo experiences, AI activations and branded event engagement designed around the guest journey, not just the camera.</p>
             <a href="https://photoboothslondon.co.uk/" target="_blank" rel="noopener">Visit Photobooths London →</a>
           </article>
           <article class="business-card">
-            <p class="business-year">Co-founded 2018</p>
+            <div class="brand-motion drape-motion" aria-hidden="true"><i></i><i></i><i></i><b>02</b></div><p class="business-year">Co-founded 2018</p>
             <h3>Quirky Hire</h3>
             <p>Event styling, draping, backdrops, balloons and creative environments that shape how people behave within a space.</p>
             <a href="https://quirky-hire.co.uk/" target="_blank" rel="noopener">Visit Quirky Hire →</a>
           </article>
           <article class="business-card featured">
-            <p class="business-year">Founded 2025</p>
+            <div class="brand-motion game-motion" aria-hidden="true"><i></i><i></i><i></i><b>03</b></div><p class="business-year">Founded 2025</p>
             <h3>BXP</h3>
             <p>Brand Experience Partnership creates bespoke branded games and interactive activations for agencies, exhibitions and global brands.</p>
             <a href="https://bxp123.com/" target="_blank" rel="noopener">Visit BXP →</a>
@@ -254,7 +254,7 @@
     </section>
 
     <section class="section mindset">
-      <div class="container mindset-grid">
+      <div class="container mindset-grid"><div class="mindset-watermark" aria-hidden="true">CAN.</div>
         <div>
           <p class="eyebrow">Personal philosophy</p>
           <h2>Mindset is everything.</h2>
