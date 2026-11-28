@@ -1,15 +1,186 @@
-(()=>{'use strict';
-const root=document.documentElement, mq=matchMedia('(prefers-reduced-motion: reduce)'), toggle=document.querySelector('.motion-toggle'), active=new Set();let paused=false,queued=false;
-const buttons=[...document.querySelectorAll('[data-stage]')],signal=document.querySelector('.signal'),copy=document.querySelector('#stage-copy'),messages=['Curiosity gives people a reason to stop.','Make the first interaction simple, welcoming and human.','Give people a positive moment worth keeping or sharing.'];
-buttons.forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.stage);buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(signal)signal.dataset.stage=String(n);if(copy)copy.textContent=messages[n]}));
-function resetMotion(){for(const a of active)a.cancel();active.clear();document.querySelectorAll('.section').forEach(e=>e.style.removeProperty('--drift'))}
-function setPaused(p){paused=p;root.classList.toggle('motion-paused',p);if(toggle){toggle.setAttribute('aria-pressed',String(p));toggle.textContent=p?'Resume motion':'Pause motion'}if(p)resetMotion();else requestScroll()}
-if(toggle)toggle.addEventListener('click',()=>setPaused(!paused));if(mq.addEventListener)mq.addEventListener('change',()=>{if(mq.matches)resetMotion();requestScroll()});
-const sections=[...document.querySelectorAll('main .section')],progress=document.querySelector('.progress'),nav=[...document.querySelectorAll('.nav a')];
-function scroll(){queued=false;const max=root.scrollHeight-innerHeight;if(progress)progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')';let current=null;for(const e of sections){const r=e.getBoundingClientRect();if(r.top<=innerHeight*.45&&r.bottom>innerHeight*.45&&e.id)current=e.id;if(!paused&&!mq.matches&&r.bottom>0&&r.top<innerHeight)e.style.setProperty('--drift',Math.max(-85,Math.min(85,(innerHeight/2-r.top-r.height/2)*.12))+'px')}for(const a of nav){if(current&&a.hash==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
-function requestScroll(){if(!queued){queued=true;requestAnimationFrame(scroll)}}addEventListener('scroll',requestScroll,{passive:true});addEventListener('resize',requestScroll);requestScroll();
-if(!('IntersectionObserver'in window)||!Element.prototype.animate)return;
-const selector='.section h2,.section .eyebrow,.section .section-intro,.section .prose,.section .card,.section .business-card,.chapters article,.case-frame,.brand-list span,.tags span,.section blockquote,.experiment,.social-links a';
-const observer=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;observer.unobserve(e.target);if(paused||mq.matches)continue;const el=e.target;if(el.getBoundingClientRect().top<0)continue;const i=Array.from(el.parentElement.children).indexOf(el),dir=i%2===0?-1:1;let frames=[{opacity:0,transform:'translate3d('+dir*70+'px,20px,0) scale(.97)'},{opacity:1,transform:'none'}];if(el.matches('h2'))frames=[{opacity:0,transform:'translateX(-70px)',clipPath:'inset(0 100% 0 0)'},{opacity:1,transform:'none',clipPath:'inset(0)'}];else if(el.matches('.business-card,.case-frame'))frames=[{opacity:0,transform:'translateX('+dir*110+'px) scale(.94)',clipPath:'inset(0 '+(dir<0?'100%':'0')+' 0 '+(dir>0?'100%':'0')+')'},{opacity:1,transform:'none',clipPath:'inset(0)'}];else if(el.matches('.tags span,.brand-list span'))frames=[{opacity:0,transform:'translateY(30px) rotate('+dir*4+'deg)'},{opacity:1,transform:'none'}];const a=el.animate(frames,{duration:el.matches('h2,.business-card')?1000:750,delay:Math.min(i%5*75,250),easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});active.add(a);a.onfinish=()=>active.delete(a);a.oncancel=()=>active.delete(a)}},{threshold:0,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll(selector).forEach(e=>observer.observe(e));
-const stage=document.querySelector('.motion-stage');if(stage){const core=stage.querySelector('.stage-core');stage.addEventListener('pointermove',e=>{if(paused||mq.matches||e.pointerType==='touch')return;const r=stage.getBoundingClientRect();if(core){core.style.translate=((e.clientX-r.left-r.width/2)*.08)+'px '+((e.clientY-r.top-r.height/2)*.08)+'px'}});stage.addEventListener('pointerleave',()=>{if(core)core.style.translate='none'})}
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.querySelector('.motion-toggle');
+  const progress = document.querySelector('.progress');
+  const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.hero-stage');
+  const journey = document.querySelector('.journey');
+  const journeyWindow = journey.querySelector('.journey-window');
+  const chapterTrack = journey.querySelector('.chapters');
+  const nav = document.querySelector('.nav');
+  const mobileNav = document.querySelector('.mobile-nav');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const links = [...nav.querySelectorAll('a')];
+  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset-watermark')];
+  let paused = false;
+  let framePending = false;
+  let heroRenderer;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+  const motionAllowed = () => !paused && !preference.matches;
+
+  function draw() {
+    framePending = false;
+    const viewport = innerHeight;
+    const distance = root.scrollHeight - viewport;
+    progress.style.transform = 'scaleX(' + (distance > 0 ? clamp(scrollY / distance) : 0) + ')';
+
+    const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= viewport * .4);
+    for (const link of links) {
+      const activeId = activeSection?.id === 'tripadvisor' ? 'work' : activeSection?.id;
+      if (link.hash === '#' + activeId) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    if (!motionAllowed()) return;
+
+    const heroRect = hero.getBoundingClientRect();
+    if (heroRenderer && heroRect.bottom > 0) {
+      heroRenderer.render(clamp(-heroRect.top / heroRect.height), pointerX, pointerY);
+    }
+
+    const journeyRect = journey.getBoundingClientRect();
+    const stickyTop = parseFloat(getComputedStyle(journey.firstElementChild).top);
+    const availableWidth = Math.max(0, chapterTrack.scrollWidth - journeyWindow.clientWidth);
+    if (Number.isFinite(stickyTop) && availableWidth > 0) {
+      const travel = Math.max(1, journeyRect.height - journey.firstElementChild.offsetHeight - stickyTop);
+      chapterTrack.style.setProperty('--journey-offset', -availableWidth * clamp((stickyTop - journeyRect.top) / travel) + 'px');
+    }
+
+    for (const visual of visuals) {
+      const rect = visual.getBoundingClientRect();
+      const position = (rect.top + rect.height * .5) / viewport;
+      visual.style.setProperty('--move', clamp((.58 - position) * 2.1, -1, 1));
+      if (visual.matches('.case-frame')) {
+        visual.style.setProperty('--cut', clamp((position - .69) * 1.7) * 65);
+      }
+    }
+  }
+
+  function queueDraw() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(draw);
+  }
+
+  function updateMotion() {
+    const enabled = motionAllowed();
+    root.classList.toggle('motion-enabled', enabled);
+    toggle.hidden = preference.matches;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+    if (!enabled) {
+      chapterTrack.style.removeProperty('--journey-offset');
+      for (const visual of visuals) {
+        visual.style.removeProperty('--move');
+        visual.style.removeProperty('--cut');
+      }
+      if (preference.matches) stage.removeAttribute('data-renderer');
+    } else {
+      if (heroRenderer?.isAvailable()) stage.dataset.renderer = 'webgl';
+      if (!heroRenderer) loadHero();
+    }
+    queueDraw();
+  }
+
+  let heroRequested = false;
+  async function loadHero() {
+    if (heroRequested) return;
+    heroRequested = true;
+    try {
+      const { createHero } = await import('./hero-scene.js');
+      heroRenderer = createHero(stage.querySelector('canvas'), queueDraw, available => {
+        if (available && motionAllowed()) stage.dataset.renderer = 'webgl';
+        else stage.removeAttribute('data-renderer');
+      });
+      queueDraw();
+    } catch {
+      stage.removeAttribute('data-renderer');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    const anchor = document.elementFromPoint(innerWidth * .5, innerHeight * .44)?.closest('section');
+    const previousTop = anchor?.getBoundingClientRect().top;
+    paused = !paused;
+    updateMotion();
+    if (anchor && Number.isFinite(previousTop)) {
+      const shift = anchor.getBoundingClientRect().top - previousTop;
+      if (shift) scrollBy(0, shift);
+    }
+  });
+  preference.addEventListener('change', updateMotion);
+  addEventListener('scroll', queueDraw, { passive: true });
+  addEventListener('resize', queueDraw);
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !motionAllowed()) return;
+    const bounds = hero.getBoundingClientRect();
+    pointerX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    pointerY = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+    queueDraw();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => {
+    pointerX = 0;
+    pointerY = 0;
+    queueDraw();
+  });
+
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !mobileNav.open) return;
+    mobileNav.open = false;
+    const target = document.querySelector(link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+  document.querySelector('.site-header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobileNav.open) return;
+    mobileNav.open = false;
+    mobileNav.querySelector('summary').focus();
+  });
+
+  const experiment = document.querySelector('.experiment');
+  const experimentBody = experiment.querySelector('.experiment-body');
+  const experimentTitle = experiment.querySelector('#experiment-title');
+  const experimentCopy = experiment.querySelector('#experiment-copy');
+  const choices = experiment.querySelector('.experiment-actions');
+  const next = experiment.querySelector('.experiment-next');
+  const reset = experiment.querySelector('.experiment-reset');
+  const steps = [...experiment.querySelectorAll('[data-step]')];
+  let selection = '';
+  const scenes = ['attract', 'engage', 'remember'];
+
+  function updateExperiment(step, title, message) {
+    experimentBody.dataset.scene = scenes[step];
+    experimentTitle.textContent = title;
+    experimentCopy.textContent = message;
+    choices.hidden = step !== 0;
+    next.hidden = step !== 1;
+    reset.hidden = step !== 2;
+    steps.forEach((item, index) => {
+      if (index === step) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    experimentTitle.focus({ preventScroll: true });
+  }
+
+  choices.addEventListener('click', event => {
+    const choice = event.target.closest('[data-choice]');
+    if (!choice) return;
+    selection = choice.dataset.choice;
+    updateExperiment(1, selection, 'You made a choice with a single action. An easy first step lets people participate while their curiosity is fresh.');
+  });
+  next.addEventListener('click', () => {
+    updateExperiment(2, selection + '.', 'This is the takeaway you chose. Giving visitors a part in creating their experience gives them a detail they can tell someone about.');
+  });
+  reset.addEventListener('click', () => {
+    updateExperiment(0, 'Curiosity opens the door.', 'What should someone take away from an experience?');
+  });
+  experiment.hidden = false;
+  updateMotion();
 })();
