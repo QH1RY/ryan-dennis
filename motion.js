@@ -1,1 +1,197 @@
-(()=>{'use strict';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const buttons=[...document.querySelectorAll('[data-stage]')],signal=document.querySelector('.signal'),copy=document.querySelector('#stage-copy');const messages=['Curiosity gives people a reason to stop.','Make the first interaction simple, welcoming and human.','Give people a positive moment worth keeping or sharing.'];buttons.forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.stage);buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));signal.dataset.stage=n;copy.textContent=messages[n]}));const progress=document.querySelector('.progress');function scroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')'}addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();if(reduced)return;if('IntersectionObserver'in window){document.documentElement.classList.add('motion-ready');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('main .section h2,main .section .card,main .section .business-card,main .section .prose,.chapters article,.case-frame').forEach(e=>{if(e.matches('.chapters article,.case-frame'))e.style.setProperty('--stagger',((Array.from(e.parentElement.children).indexOf(e)%4)*90)+'ms');e.classList.add('reveal');observer.observe(e)});const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav a').forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}),{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main section[id]').forEach(e=>navObserver.observe(e))}const c=document.querySelector('#orbit');if(!c)return;const ctx=c.getContext('2d');if(!ctx)return;const host=c.parentElement;let w,h,mx=0,my=0,tx=0,ty=0,visible=true,frame=0;const points=Array.from({length:420},(_,i)=>{const y=1-2*(i+.5)/420,r=Math.sqrt(1-y*y),a=i*2.399963;return{x:r*Math.cos(a),y,z:r*Math.sin(a),orange:i%7===0}});function resize(){w=host.clientWidth;h=host.clientHeight;const d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(host);else addEventListener('resize',resize);host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=(e.clientX-r.left)/w-.5;ty=(e.clientY-r.top)/h-.5});host.addEventListener('pointerleave',()=>{tx=ty=0});function draw(t){frame=0;if(!visible||document.hidden)return;ctx.clearRect(0,0,w,h);mx+=(tx-mx)*.06;my+=(ty-my)*.06;const a=t*.00035+mx*2,b=my*1.6,r=Math.min(w,h)*.36;for(const p of points){const x=p.x*Math.cos(a)+p.z*Math.sin(a),z=-p.x*Math.sin(a)+p.z*Math.cos(a),y=p.y*Math.cos(b)-z*Math.sin(b),depth=p.y*Math.sin(b)+z*Math.cos(b),s=1/(1-depth*.25);ctx.globalAlpha=.15+(depth+1)*.35;ctx.fillStyle=p.orange?'#ff6500':'#fff';ctx.beginPath();ctx.arc(w*.5+x*r*s,h*.5+y*r*s,(p.orange?2.6:1.4)*s,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;frame=requestAnimationFrame(draw)}function start(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)}if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(host);document.addEventListener('visibilitychange',start);start()})();
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.querySelector('.motion-toggle');
+  const progress = document.querySelector('.progress');
+  const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.hero-stage');
+  const canvas = stage.querySelector('canvas');
+  const journey = document.querySelector('.journey');
+  const journeyWindow = journey.querySelector('.journey-window');
+  const chapterTrack = journey.querySelector('.chapters');
+  const nav = document.querySelector('.nav');
+  const mobileNav = document.querySelector('.mobile-nav');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const links = [...nav.querySelectorAll('a')];
+  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset,.project-photo')];
+  let paused = false;
+  let framePending = false;
+  let heroRenderer;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+  const motionAllowed = () => !paused && !preference.matches;
+
+  function draw() {
+    framePending = false;
+    const viewport = innerHeight;
+    const distance = root.scrollHeight - viewport;
+    progress.style.transform = 'scaleX(' + (distance > 0 ? clamp(scrollY / distance) : 0) + ')';
+
+    const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= viewport * .4);
+    for (const link of links) {
+      const currentId = activeSection?.id;
+      const activeId = currentId === 'tripadvisor' || currentId === 'linkedin-project' ? 'work' : currentId;
+      if (link.hash === '#' + activeId) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    if (!motionAllowed()) return;
+
+    const heroRect = hero.getBoundingClientRect();
+    if (heroRenderer && heroRect.bottom > 0 && heroRect.top < viewport) {
+      try {
+        if (heroRenderer.render(clamp(-heroRect.top / heroRect.height), pointerX, pointerY)) queueDraw();
+      } catch {
+        stage.removeAttribute('data-renderer');
+        heroRenderer = undefined;
+      }
+    }
+
+    const journeyRect = journey.getBoundingClientRect();
+    const stickyTop = parseFloat(getComputedStyle(journey.firstElementChild).top);
+    const availableWidth = Math.max(0, chapterTrack.scrollWidth - journeyWindow.clientWidth);
+    if (Number.isFinite(stickyTop) && availableWidth > 0) {
+      const travel = Math.max(1, journeyRect.height - journey.firstElementChild.offsetHeight - stickyTop);
+      chapterTrack.style.setProperty('--journey-offset', -availableWidth * clamp((stickyTop - journeyRect.top) / travel) + 'px');
+    }
+
+    for (const visual of visuals) {
+      const rect = visual.getBoundingClientRect();
+      const position = (rect.top + rect.height * .5) / viewport;
+      visual.style.setProperty('--move', clamp((.58 - position) * 2.1, -1, 1));
+    }
+  }
+
+  function queueDraw() {
+    if (framePending) return;
+    framePending = true;
+    requestAnimationFrame(draw);
+  }
+
+  function updateMotion() {
+    const enabled = motionAllowed();
+    const changing = root.classList.contains('motion-enabled') !== enabled;
+    const anchor = changing && scrollY > 0
+      ? document.elementFromPoint(innerWidth * .5, innerHeight * .44)?.closest('section')
+      : null;
+    const previousTop = anchor?.getBoundingClientRect().top;
+    root.classList.toggle('motion-enabled', enabled);
+    toggle.hidden = preference.matches;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+    if (!enabled) {
+      chapterTrack.style.removeProperty('--journey-offset');
+      for (const visual of visuals) {
+        visual.style.removeProperty('--move');
+      }
+      stage.removeAttribute('data-renderer');
+    } else {
+      if (!heroRenderer) loadHero();
+    }
+    if (anchor && Number.isFinite(previousTop)) {
+      const shift = anchor.getBoundingClientRect().top - previousTop;
+      if (shift) scrollBy(0, shift);
+    }
+    queueDraw();
+  }
+
+  let heroRequested = false;
+  async function loadHero() {
+    if (heroRequested) return;
+    heroRequested = true;
+    try {
+      const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+      if (!context) return;
+      const { createHero } = await import('./hero-scene.js');
+      if (!motionAllowed()) {
+        heroRequested = false;
+        return;
+      }
+      heroRenderer = createHero(canvas, context, queueDraw, available => {
+        if (available && motionAllowed()) stage.dataset.renderer = 'webgl';
+        else stage.removeAttribute('data-renderer');
+      });
+      queueDraw();
+    } catch {
+      stage.removeAttribute('data-renderer');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    updateMotion();
+  });
+  preference.addEventListener('change', updateMotion);
+  addEventListener('scroll', queueDraw, { passive: true });
+  addEventListener('resize', queueDraw);
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !motionAllowed()) return;
+    const bounds = hero.getBoundingClientRect();
+    pointerX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    pointerY = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+    queueDraw();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => {
+    pointerX = 0;
+    pointerY = 0;
+    queueDraw();
+  });
+
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !mobileNav.open) return;
+    mobileNav.open = false;
+    const target = document.querySelector(link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+  document.querySelector('.site-header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobileNav.open) return;
+    mobileNav.open = false;
+    mobileNav.querySelector('summary').focus();
+  });
+
+  const experiment = document.querySelector('.experiment');
+  const experimentBody = experiment.querySelector('.experiment-body');
+  const experimentTitle = experiment.querySelector('#experiment-title');
+  const experimentCopy = experiment.querySelector('#experiment-copy');
+  const choices = experiment.querySelector('.experiment-actions');
+  const next = experiment.querySelector('.experiment-next');
+  const reset = experiment.querySelector('.experiment-reset');
+  const steps = [...experiment.querySelectorAll('[data-step]')];
+  let selection = '';
+  const scenes = ['attract', 'engage', 'remember'];
+
+  function updateExperiment(step, title, message) {
+    experimentBody.dataset.scene = scenes[step];
+    experimentTitle.textContent = title;
+    experimentCopy.textContent = message;
+    choices.hidden = step !== 0;
+    next.hidden = step !== 1;
+    reset.hidden = step !== 2;
+    steps.forEach((item, index) => {
+      if (index === step) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    experimentTitle.focus({ preventScroll: true });
+  }
+
+  choices.addEventListener('click', event => {
+    const choice = event.target.closest('[data-choice]');
+    if (!choice) return;
+    selection = choice.dataset.choice;
+    updateExperiment(1, selection, 'You made a choice with a single action. An easy first step lets people participate while their curiosity is fresh.');
+  });
+  next.addEventListener('click', () => {
+    updateExperiment(2, selection + '.', 'This is the takeaway you chose. Giving visitors a part in creating their experience gives them a detail they can tell someone about.');
+  });
+  reset.addEventListener('click', () => {
+    updateExperiment(0, 'Curiosity opens the door.', 'What should someone take away from an experience?');
+  });
+  experiment.hidden = false;
+  updateMotion();
+})();

@@ -12,8 +12,10 @@
   <meta property="og:description" content="Entrepreneur, creative thinker and event activation specialist working across brand engagement, experiential marketing and human behaviour." />
   <meta property="og:url" content="https://ryandennis.co.uk/" />
   <meta property="og:site_name" content="Ryan Dennis" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#004B8D" />
+  <meta property="og:image" content="https://ryandennis.co.uk/assets/ryan-dennis-profile.webp" />
+  <meta property="og:image:alt" content="Portrait of Ryan Dennis" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#081B3E" />
   <link rel="stylesheet" href="styles.css" /><script src="motion.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
@@ -113,10 +115,11 @@
   }
   </script>
 </head>
-<body><a class="skip" href="#about">Skip to content</a><div class="progress" aria-hidden="true"></div>
+<body><a class="skip" href="#about">Skip to content</a><div class="progress" aria-hidden="true"></div><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="Ryan Dennis home">RYAN <span>DENNIS</span></a>
+      <details class="mobile-nav"><summary>Menu</summary></details>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#journey">Journey</a><a href="#approach">Approach</a>
@@ -128,35 +131,27 @@
   </header>
 
   <main id="top">
-    <section class="hero"><div class="opening-grid" aria-hidden="true"></div><div class="opening-wipe" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Entrepreneur · Brand Engagement · Experiential</p>
-          <h1 aria-label="Ryan Dennis — Think. Create. Engage."><span>Think.</span><span>Create.</span><span>Engage.</span></h1><p class="identity">RYAN DENNIS / LONDON, UK</p>
-          <p class="hero-lead">Entrepreneur. Creative thinker. Brand engagement specialist.</p>
-          <p class="hero-copy">I build businesses and experiences around one simple idea: people remember how you make them feel. My work sits at the intersection of sales, psychology, technology, events and human behaviour.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#businesses">Explore my businesses</a>
-            <a class="btn btn-outline" href="https://www.linkedin.com/in/ryandennis2" rel="me noopener" target="_blank">Connect on LinkedIn</a>
-          </div>
-        </div>
-        <aside class="hero-card" aria-label="Ryan Dennis profile summary">
-          <div class="portrait"><img src="assets/ryan-dennis-profile.webp" alt="Ryan Dennis"><canvas id="orbit" aria-hidden="true"></canvas><span class="portrait-label">01 / HUMAN FIRST</span></div><div class="accent-line"></div>
-          <p class="quote">“A photo booth is equipment. A photo experience is a journey.”</p>
-          <dl class="stats">
-            <div><dt>20+</dt><dd>years in sales & marketing</dd></div>
-            <div><dt>12+</dt><dd>years in events</dd></div>
-            <div><dt>3</dt><dd>brands built</dd></div>
-          </dl>
-        </aside>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-gridlines"></div>
+        <img class="hero-sculpture" src="assets/hero-sculpture.webp" width="900" height="900" alt="" fetchpriority="high" />
+        <canvas class="hero-canvas"></canvas>
       </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Ryan Dennis · London, UK</p>
+        <h1 id="hero-title"><span>Think.</span><span>Create.</span><span>Engage.</span></h1>
+        <p class="hero-lead">Entrepreneur, creative thinker and brand engagement specialist.</p>
+        <a class="button" href="#work">Explore the work</a>
+      </div>
+      <div class="container hero-bottom"><a href="#about">Scroll to explore <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <div class="ticker" aria-label="Attention, engagement, impact"><div aria-hidden="true">ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ ATTENTION ✳ ENGAGEMENT ✳ IMPACT ✳ </div></div><section id="about" class="section">
+<section id="about" class="section">
       <div class="container two-col">
         <div>
           <p class="eyebrow">About Ryan</p>
           <h2>Entrepreneur first. Experience specialist by obsession.</h2>
+          <img class="profile-photo" src="assets/ryan-dennis-profile.webp" alt="Ryan Dennis" width="500" height="625" loading="lazy" decoding="async" />
         </div>
         <div class="prose">
           <p>Ryan Dennis is a British entrepreneur and event activation specialist based in London. He is the founder of <strong>Photobooths London</strong> and <strong>BXP — Brand Experience Partnership</strong>, and co-founder of <strong>Quirky Hire</strong>.</p>
@@ -166,16 +161,29 @@
       </div>
     </section>
 
-    <section id="journey" class="section journey"><div class="container"><p class="eyebrow">The journey / four chapters</p><h2>Built through curiosity.</h2><div class="chapters"><article><span>01 / THE FOUNDATION</span><h3>Learning to connect.</h3><p>Sales and customer service taught me how people think, communicate and make decisions.</p></article><article><span>02 / 2014</span><h3>Photobooths London.</h3><p>Building photo experiences around the guest, not just the camera.</p></article><article><span>03 / 2018</span><h3>Quirky Hire.</h3><p>Co-founding a business that transforms spaces through creative event styling.</p></article><article><span>04 / 2025</span><h3>BXP.</h3><p>Creating custom branded games that give audiences a reason to participate.</p></article></div></div></section><section id="approach" class="section section-soft">
+    <section id="journey" class="section journey"><div class="container"><p class="eyebrow">The entrepreneurial journey</p><h2>Built through curiosity.</h2><div class="journey-window"><div class="chapters"><article><span>01 / THE FOUNDATION</span><h3>Learning to connect.</h3><p>Sales and customer service taught me how people think, communicate and make decisions.</p></article><article><span>02 / 2014</span><h3>Photobooths London.</h3><p>Building photo experiences around the guest, not just the camera.</p></article><article><span>03 / 2018</span><h3>Quirky Hire.</h3><p>Co-founding a business that transforms spaces through creative event styling.</p></article><article><span>04 / 2025</span><h3>BXP.</h3><p>Creating custom branded games that give audiences a reason to participate.</p></article></div></div></div></section><section id="approach" class="section section-soft">
       <div class="container">
         <p class="eyebrow">Brand engagement psychology</p>
         <h2 class="section-title">The equipment is not the experience.</h2>
         <p class="section-intro">Ryan believes brands often make one basic mistake: they put a piece of equipment in a corner and expect engagement to happen by itself. Successful activations remove hesitation, create energy and give people a reason to participate.</p>
-        <div class="experiment"><p class="eyebrow">Interactive experiment / choose a stage</p><div class="experiment-controls" role="group" aria-label="Engagement stage"><button data-stage="0" aria-pressed="true">01 Attract</button><button data-stage="1" aria-pressed="false">02 Engage</button><button data-stage="2" aria-pressed="false">03 Remember</button></div><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="stage-copy" aria-live="polite">Curiosity gives people a reason to stop.</p></div><div class="cards three">
-          <article class="card"><span class="number">01</span><h3>Attract</h3><p>Give people a clear reason to stop. Visual impact, relevance and curiosity create the first interaction.</p></article>
-          <article class="card"><span class="number">02</span><h3>Engage</h3><p>Make participation simple, welcoming and human. Great hosts can be as important as the technology.</p></article>
-          <article class="card"><span class="number">03</span><h3>Remember</h3><p>Create a moment worth keeping, sharing or repeating. If people come back for another go, the experience worked.</p></article>
+        <div class="experiment" hidden>
+          <div class="experiment-index"><span data-step aria-current="step">Attract</span><span data-step>Engage</span><span data-step>Remember</span></div>
+          <div class="experiment-body" data-scene="attract">
+            <div class="experiment-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="experiment-message">
+              <h3 id="experiment-title" tabindex="-1">Curiosity opens the door.</h3>
+              <p id="experiment-copy">What should someone take away from an experience?</p>
+              <div class="experiment-actions">
+                <button type="button" data-choice="A moment of surprise">A moment of surprise</button>
+                <button type="button" data-choice="A sense of connection">A sense of connection</button>
+                <button type="button" data-choice="Something worth sharing">Something worth sharing</button>
+              </div>
+              <button type="button" class="experiment-next" hidden>Reveal the takeaway</button>
+              <button type="button" class="experiment-reset" hidden>Try another choice</button>
+            </div>
+          </div>
         </div>
+        <noscript><p>Attract attention with curiosity, make the first interaction easy, then give visitors a moment worth keeping or sharing.</p></noscript>
         <blockquote>“If somebody walks away thinking, ‘I enjoyed that’, the brand becomes part of that positive memory.”</blockquote>
       </div>
     </section>
@@ -184,24 +192,24 @@
       <div class="container">
         <p class="eyebrow">Businesses</p>
         <h2 class="section-title">Three businesses. One thread: engagement.</h2>
-        <div class="business-grid">
+        <div class="business-grid cinema-business">
           <article class="business-card">
-            <p class="business-year">Founded 2014</p>
+            <div class="brand-motion photo-motion" aria-hidden="true"><i></i><i></i><i></i></div><p class="business-year">Founded 2014</p>
             <h3>Photobooths London</h3>
             <p>Corporate photo experiences, AI activations and branded event engagement designed around the guest journey, not just the camera.</p>
-            <a href="https://photoboothslondon.co.uk/" target="_blank" rel="noopener">Visit Photobooths London →</a>
+            <a href="https://photoboothslondon.co.uk/" target="_blank" rel="noopener">Visit Photobooths London</a>
           </article>
           <article class="business-card">
-            <p class="business-year">Co-founded 2018</p>
+            <div class="brand-motion drape-motion" aria-hidden="true"><i></i><i></i><i></i></div><p class="business-year">Co-founded 2018</p>
             <h3>Quirky Hire</h3>
             <p>Event styling, draping, backdrops, balloons and creative environments that shape how people behave within a space.</p>
-            <a href="https://quirky-hire.co.uk/" target="_blank" rel="noopener">Visit Quirky Hire →</a>
+            <a href="https://quirky-hire.co.uk/" target="_blank" rel="noopener">Visit Quirky Hire</a>
           </article>
           <article class="business-card featured">
-            <p class="business-year">Founded 2025</p>
+            <div class="brand-motion game-motion" aria-hidden="true"><i></i><i></i><i></i></div><p class="business-year">Founded 2025</p>
             <h3>BXP</h3>
             <p>Brand Experience Partnership creates bespoke branded games and interactive activations for agencies, exhibitions and global brands.</p>
-            <a href="https://bxp123.com/" target="_blank" rel="noopener">Visit BXP →</a>
+            <a href="https://bxp123.com/" target="_blank" rel="noopener">Visit BXP</a>
           </article>
         </div>
       </div>
@@ -212,6 +220,10 @@
         <p class="eyebrow eyebrow-light">Selected experience</p>
         <h2 class="section-title light">Built for brands people already know.</h2>
         <p class="section-intro light-muted">Across Ryan's businesses, projects have been delivered for major organisations in corporate events, employee engagement, exhibitions and experiential campaigns.</p>
+        <div class="project-links">
+          <a class="button button-light" href="#tripadvisor">Tripadvisor case study</a>
+          <a class="button button-light" href="#linkedin-project">LinkedIn case study</a>
+        </div>
         <div class="brand-list" aria-label="Selected brands">
           <span>Tripadvisor</span><span>LinkedIn</span><span>Walkers</span><span>TikTok</span><span>Amazon</span><span>Lloyds Banking Group</span><span>BBC EastEnders</span>
         </div>
@@ -232,14 +244,34 @@
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section id="tripadvisor" class="section case-section">
       <div class="container">
-        <p class="eyebrow">Selected case</p>
-        <h2 class="section-title">Solving the brief, not just supplying equipment.</h2>
+        <p class="eyebrow">Selected case · Tripadvisor</p>
+        <h2 class="section-title">Bringing Abu Dhabi to Paris.</h2>
+        <figure class="project-photo project-photo-wide">
+          <img src="assets/tripadvisor-hero.jpg" alt="Tripadvisor and Abu Dhabi Tourism hosts at the destination activation in Paris" width="1920" height="1280" loading="lazy" decoding="async" />
+          <figcaption>Tripadvisor × Abu Dhabi Tourism · Paris. Photography from Photobooths London.</figcaption>
+        </figure>
         <div class="case-visual" aria-label="Conceptual diagram of the Tripadvisor activation"><div class="case-frame"><span>01 / THE BRIEF</span><strong>Limited space.</strong><i aria-hidden="true"></i></div><div class="case-frame"><span>02 / THE SOLUTION</span><strong>AI destination experience.</strong><i aria-hidden="true"></i></div><div class="case-frame"><span>03 / THE NEXT CHAPTER</span><strong>Paris.</strong><i aria-hidden="true"></i></div></div><div class="case-study">
-          <div><span class="case-label">Tripadvisor</span><h3>From a space problem to an AI destination experience.</h3></div>
+          <div><span class="case-label">Tripadvisor</span><h3>From a space problem to an AI destination experience.</h3><a href="https://photoboothslondon.co.uk/our-work/tripadvisor-brand-activation">See the full activation and gallery</a></div>
           <div class="prose"><p>When Tripadvisor initially approached Ryan about a magazine-style activation, the available stand space was too limited for the original concept to work comfortably.</p><p>Instead of forcing the equipment into the space, Ryan recommended an AI-powered destination photo experience using digital background removal. The revised concept used the existing stand more efficiently, improved circulation and created stronger audience engagement.</p><p>The success of that activation led to a further booking in Paris for a destination campaign promoting Abu Dhabi at a major European travel exhibition attended by more than 10,000 people.</p></div>
         </div>
+      </div>
+    </section>
+
+    <section id="linkedin-project" class="section section-soft">
+      <div class="container case-study">
+        <div>
+          <p class="eyebrow">Selected case · LinkedIn</p>
+          <h2>A portrait studio inside LinkedIn HQ.</h2>
+          <p>LinkedIn wanted an experience for members and partners that felt at home at its London headquarters and gave guests a reason to connect during the evening.</p>
+          <p>Photobooths London built a branded portrait studio with a bespoke backdrop, professional lighting and a custom print. A host made it easy to take part, while the approval process helped keep every shareable portrait in line with the brand.</p>
+          <a href="https://photoboothslondon.co.uk/our-work/linkedin-corporate-event">Read the full LinkedIn case study</a>
+        </div>
+        <figure class="project-photo">
+          <img src="assets/linkedin-g9.jpg" alt="Guests taking part in the branded portrait experience at LinkedIn HQ in London" width="1200" height="900" loading="lazy" decoding="async" />
+          <figcaption>LinkedIn HQ · London. Photography from Photobooths London.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -254,7 +286,7 @@
     </section>
 
     <section class="section mindset">
-      <div class="container mindset-grid">
+      <div class="container mindset-grid"><div class="mindset-watermark" aria-hidden="true">CAN.</div>
         <div>
           <p class="eyebrow">Personal philosophy</p>
           <h2>Mindset is everything.</h2>
@@ -263,9 +295,24 @@
       </div>
     </section>
 
-    <section id="insights" class="section"><div class="container"><p class="eyebrow">Inside my mind / ideas</p><h2>Better questions. Better experiences.</h2><div class="cards three"><article class="card"><h3>Attention is earned.</h3><p>Why should somebody stop? Start with the human reason, not the equipment.</p></article><article class="card"><h3>Participation is designed.</h3><p>Remove hesitation and make the first interaction easy.</p></article><article class="card"><h3>Technology is a tool.</h3><p>Choose the technology that solves the brief, not the other way around.</p></article></div></div></section><section id="contact" class="section connect">
+    <section id="insights" class="section">
+      <div class="container ideas-layout">
+        <div><p class="eyebrow">Inside my mind</p><h2>Notes on engagement.</h2></div>
+        <div class="ideas-list">
+          <details><summary><span>Human behaviour</span><strong>Make the next move obvious</strong></summary><p>Look at your activation from the edge of the crowd. Can a first-time visitor tell what happens and where to begin?</p></details>
+          <details><summary><span>Engagement psychology</span><strong>Design for a positive memory</strong></summary><p>Think about the moment a guest will describe afterwards. Design the experience so that moment is easy to recognise and share.</p></details>
+          <details><summary><span>Experiential marketing</span><strong>Put the brand inside the interaction</strong></summary><p>Give the visitor something to do that reflects what the brand actually stands for. The action itself should carry the message.</p></details>
+          <details><summary><span>Entrepreneurship</span><strong>Start with the space you have</strong></summary><p>A small footprint sets useful constraints. Walk the space and look for a simpler route from arrival to participation.</p></details>
+          <details><summary><span>Artificial intelligence</span><strong>Give AI a human purpose</strong></summary><p>Start with the guest experience. AI is useful when it makes a meaningful idea possible, such as placing someone in a destination they can imagine visiting.</p></details>
+          <details><summary><span>Event technology</span><strong>Plan the moment technology fails</strong></summary><p>Rehearse a busy period, a lost connection and a change of operator. A host should know how to keep the experience welcoming through each one.</p></details>
+          <details><summary><span>Sales psychology</span><strong>Turn the first action into a conversation</strong></summary><p>A simple choice gives a visitor a way to take part and gives the host something concrete to ask about.</p></details>
+          <details><summary><span>Trade-show engagement</span><strong>Design for the passing visitor</strong></summary><p>Watch how people move through the aisle. Put the invitation where a visitor can understand it before they commit to stopping.</p></details>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section connect">
       <div class="container connect-grid">
-        <div><p class="eyebrow">Connect</p><h2>Work with Ryan Dennis.</h2><p>Ryan is interested in collaborations with brands, agencies, marketing teams, exhibition organisers and businesses looking to improve how people engage with their experiences.</p></div>
+        <div><p class="eyebrow">Connect</p><h2>Work with Ryan Dennis.</h2><p>Get in touch for brand activations, agency partnerships, speaking opportunities and collaborations in experiential marketing.</p></div>
         <div class="social-links">
           <a href="https://www.linkedin.com/in/ryandennis2" target="_blank" rel="me noopener"><span>LinkedIn</span><strong>Ryan Dennis ↗</strong></a>
           <a href="https://www.instagram.com/ryandennis.can" target="_blank" rel="me noopener"><span>Instagram</span><strong>@ryandennis.can ↗</strong></a>
