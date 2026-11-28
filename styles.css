@@ -123,6 +123,12 @@ blockquote {max-width:33ch;margin:2.5rem 0 0;padding-left:1.25rem;border-left:4p
 .game-motion i:nth-child(2) {transform:translate(35%,-45%) rotateX(56deg) rotateZ(-32deg);background:var(--orange)}
 .game-motion i:nth-child(3) {transform:translate(calc(39% - var(--move,0)*40%),42%) rotateX(56deg) rotateZ(-32deg);background:#acc7ff}
 .section-blue {background:#003bc3;color:var(--ice)}
+.project-links {display:flex;flex-wrap:wrap;gap:.6rem}
+.project-photo {margin:0;overflow:hidden}
+.project-photo-wide {margin-top:2rem}
+.project-photo img {display:block;width:100%;height:auto;object-fit:cover;object-position:50% calc(50% + var(--move,0)*12%)}
+.project-photo-wide img {aspect-ratio:2/1}
+.project-photo figcaption {margin-top:.65rem;font:.85rem/1.4 var(--mono)}
 .brand-list,.tags {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
 .brand-list span,.tags span {border:1px solid currentColor;padding:.35rem .7rem}
 .case-section {background:var(--navy);color:var(--ice)}

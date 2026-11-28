@@ -14,7 +14,7 @@
   const mobileNav = document.querySelector('.mobile-nav');
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = [...nav.querySelectorAll('a')];
-  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset-watermark')];
+  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset-watermark,.project-photo')];
   let paused = false;
   let framePending = false;
   let heroRenderer;
@@ -32,7 +32,8 @@
 
     const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= viewport * .4);
     for (const link of links) {
-      const activeId = activeSection?.id === 'tripadvisor' ? 'work' : activeSection?.id;
+      const currentId = activeSection?.id;
+      const activeId = currentId === 'tripadvisor' || currentId === 'linkedin-project' ? 'work' : currentId;
       if (link.hash === '#' + activeId) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
