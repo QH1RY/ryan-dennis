@@ -1,0 +1,46 @@
+name: Preview browser QA
+on:
+  push:
+    branches: [motion-redesign]
+permissions:
+  contents: read
+  checks: read
+jobs:
+  browser:
+    name: ${{ matrix.browser }} on macOS
+    runs-on: macos-15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [safari, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the Cloudflare version for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..48}; do
+            url=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              --jq '.check_runs[] | select(.name == "Workers Builds: ryan-dennis" and .conclusion == "success") | .output.summary' |
+              sed -nE 's/^Preview URL: (https:\/\/[a-f0-9]{8}-ryan-dennis\.quirkyhire-762\.workers\.dev)\/?$/\1/p' | head -1)
+            if [ -n "$url" ]; then
+              echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Cloudflare did not report a successful version URL for $GITHUB_SHA" >&2
+          exit 1
+      - name: Test the deployed preview
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          if [ "$BROWSER" = safari ]; then
+            sudo safaridriver --enable
+            safaridriver --port 4444 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          else
+            geckodriver --port 4444 > "$RUNNER_TEMP/driver.log" 2>&1 &
+          fi
+          trap 'cat "$RUNNER_TEMP/driver.log"' EXIT
+          node .github/tests/preview-browser.mjs
