@@ -65,6 +65,7 @@ h1 span:nth-child(3) {color:#ff873f}
 .section-intro,.prose {max-width:64ch}
 .two-col,.case-study,.mindset-grid,.ideas-layout,.connect-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,6vw,6rem);align-items:start}
 #about .prose {padding-top:1.1rem;border-top:3px solid var(--blue)}
+.profile-photo {display:block;width:min(100%,16rem);height:auto;margin-top:2rem;background:#dce6ff}
 .journey,.connect {background:var(--navy);color:var(--ice)}
 .journey .container {min-width:0}
 .chapters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#f5f7ff45;margin-top:2rem}
@@ -160,7 +161,7 @@ footer {background:var(--navy);color:var(--ice);border-top:1px solid #f5f7ff55;p
   .mobile-nav summary {padding:.55rem 0;font-weight:800}
   .nav {display:none;position:absolute;top:100%;inset-inline:0;background:var(--navy);padding:.5rem 5% 1rem;border-bottom:1px solid #f5f7ff55;grid-template-columns:1fr 1fr}
   .mobile-nav[open]+.nav {display:grid}
-  .hero-stage::after {background:linear-gradient(90deg,#081b3ef0,#081b3e72 57%,transparent)}
+  .hero-stage::after {background:linear-gradient(90deg,#081b3ef7,#081b3eb5 55%,#081b3e22 100%)}
   .hero-sculpture {left:31%;width:75%;top:9%;height:59%}
   .two-col,.case-study,.mindset-grid,.ideas-layout,.connect-grid {grid-template-columns:1fr}
 }

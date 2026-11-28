@@ -80,7 +80,7 @@
         visual.style.removeProperty('--move');
         visual.style.removeProperty('--cut');
       }
-      if (preference.matches) stage.removeAttribute('data-renderer');
+      stage.removeAttribute('data-renderer');
     } else {
       if (heroRenderer?.isAvailable()) stage.dataset.renderer = 'webgl';
       if (!heroRenderer) loadHero();
