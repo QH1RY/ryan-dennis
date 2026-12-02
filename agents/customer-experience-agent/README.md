@@ -2,7 +2,7 @@
 
 Internal only. This folder is excluded from the Cloudflare deploy via `.assetsignore`, so it is never served on ryandennis.co.uk.
 
-- `system-prompt.md` — the master prompt. Paste it as the `system` prompt in your Anthropic API call (e.g. a Supabase Edge Function).
+- `system-prompt.md` — the master prompt. Use it as the `system` prompt in the Anthropic API call from a Cloudflare Worker. Store the API key as a Worker secret (`wrangler secret put ANTHROPIC_API_KEY`), never in the repo.
 
 ## Where it sits
 
