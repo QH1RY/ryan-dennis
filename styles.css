@@ -223,3 +223,12 @@ html:not(.motion-enabled) *,html:not(.motion-enabled) *::before,html:not(.motion
 .showcase-copy h4 {margin:0 0 .55rem;color:var(--navy);font:800 clamp(1.45rem,3vw,2.25rem)/1.06 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .showcase-copy p:last-child {margin:0;color:#2e4466;max-width:47ch}
 @media (max-width:650px) {.showcase-grid {grid-template-columns:1fr}}
+
+.showcase-link {display:inline-block;margin-top:.85rem;color:#174384;font-weight:700;text-underline-offset:.2em}
+.showcase-card--feature {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.showcase-card--feature .showcase-media {aspect-ratio:16/9}
+.showcase-card--feature .showcase-media img {object-position:center 56%}
+@media (max-width:650px) {
+  .showcase-card--feature {display:flex}
+  .showcase-card--feature .showcase-media {aspect-ratio:4/3}
+}
