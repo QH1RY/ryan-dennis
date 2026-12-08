@@ -209,3 +209,17 @@ html:not(.motion-enabled) *,html:not(.motion-enabled) *::before,html:not(.motion
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Client project showcase */
+.project-showcase {margin-block:clamp(2.5rem,6vw,5rem) 2.5rem}
+.project-showcase h3 {margin:.2rem 0 1.25rem}
+.showcase-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.6vw,2rem)}
+.showcase-card {min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid #dae7ff;border-radius:1.25rem .45rem 1.75rem .45rem;background:var(--ice);color:var(--navy)}
+.showcase-media {display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;background:#142a68}
+.showcase-media img {display:block;width:100%;height:100%;object-fit:cover}
+.showcase-media--screen img {object-fit:contain}
+.showcase-copy {padding:clamp(1.15rem,3.1vw,2rem)}
+.showcase-type {margin:0 0 .55rem;color:#234d91;font:700 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.showcase-copy h4 {margin:0 0 .55rem;color:var(--navy);font:800 clamp(1.45rem,3vw,2.25rem)/1.06 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.showcase-copy p:last-child {margin:0;color:#2e4466;max-width:47ch}
+@media (max-width:650px) {.showcase-grid {grid-template-columns:1fr}}
