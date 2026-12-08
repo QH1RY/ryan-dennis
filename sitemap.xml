@@ -2,8 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryandennis.co.uk/</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ryandennis.co.uk/case-studies/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

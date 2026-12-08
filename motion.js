@@ -9,13 +9,18 @@
   const stage = document.querySelector('.hero-stage');
   const canvas = stage.querySelector('canvas');
   const journey = document.querySelector('.journey');
+  const journeyPin = journey.firstElementChild;
   const journeyWindow = journey.querySelector('.journey-window');
   const chapterTrack = journey.querySelector('.chapters');
   const nav = document.querySelector('.nav');
   const mobileNav = document.querySelector('.mobile-nav');
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = [...nav.querySelectorAll('a')];
-  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset,.project-photo')];
+  const visuals = [...document.querySelectorAll('.brand-motion,.case-frame,.mindset,.project-photo,.work-preview-card,.chapters article')];
+  const inPageLinks = links.map(link => {
+    if (!link.hash || link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return null;
+    try { return { link, id: decodeURIComponent(link.hash.slice(1)) }; } catch { return null; }
+  }).filter(Boolean);
   let paused = false;
   let framePending = false;
   let heroRenderer;
@@ -31,32 +36,50 @@
     const distance = root.scrollHeight - viewport;
     progress.style.transform = 'scaleX(' + (distance > 0 ? clamp(scrollY / distance) : 0) + ')';
 
-    const activeSection = sections.findLast(section => section.getBoundingClientRect().top <= viewport * .4);
-    for (const link of links) {
+    let activeSection;
+    for (let index = sections.length - 1; index >= 0; index--) {
+      if (sections[index].getBoundingClientRect().top > viewport * .4) continue;
+      activeSection = sections[index];
+      break;
+    }
+    for (const { link, id } of inPageLinks) {
       const currentId = activeSection?.id;
       const activeId = currentId === 'tripadvisor' || currentId === 'linkedin-project' ? 'work' : currentId;
-      if (link.hash === '#' + activeId) link.setAttribute('aria-current', 'location');
+      if (id === activeId) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
 
     if (!motionAllowed()) return;
 
     const heroRect = hero.getBoundingClientRect();
-    if (heroRenderer && heroRect.bottom > 0 && heroRect.top < viewport) {
-      try {
-        if (heroRenderer.render(clamp(-heroRect.top / heroRect.height), pointerX, pointerY)) queueDraw();
-      } catch {
-        stage.removeAttribute('data-renderer');
-        heroRenderer = undefined;
+    if (heroRect.bottom > 0 && heroRect.top < viewport) {
+      const scrollProgress = clamp(-heroRect.top / Math.max(1, heroRect.height));
+      stage.style.setProperty('--hero-scroll', String(scrollProgress));
+      stage.style.setProperty('--hero-travel', (scrollProgress * Math.min(heroRect.height * .18, 104)) + 'px');
+      if (heroRenderer) {
+        try {
+          if (heroRenderer.render(scrollProgress, pointerX, pointerY)) queueDraw();
+        } catch {
+          stage.removeAttribute('data-renderer');
+          heroRenderer = undefined;
+        }
       }
     }
 
-    const journeyRect = journey.getBoundingClientRect();
-    const stickyTop = parseFloat(getComputedStyle(journey.firstElementChild).top);
-    const availableWidth = Math.max(0, chapterTrack.scrollWidth - journeyWindow.clientWidth);
-    if (Number.isFinite(stickyTop) && availableWidth > 0) {
-      const travel = Math.max(1, journeyRect.height - journey.firstElementChild.offsetHeight - stickyTop);
-      chapterTrack.style.setProperty('--journey-offset', -availableWidth * clamp((stickyTop - journeyRect.top) / travel) + 'px');
+    const pinStyle = getComputedStyle(journeyPin);
+    const stickyTop = parseFloat(pinStyle.top);
+    if (pinStyle.position === 'sticky' && Number.isFinite(stickyTop)) {
+      const journeyRect = journey.getBoundingClientRect();
+      const journeyStyle = getComputedStyle(journey);
+      const topInset = parseFloat(journeyStyle.paddingTop) + parseFloat(journeyStyle.borderTopWidth);
+      const bottomInset = parseFloat(journeyStyle.paddingBottom) + parseFloat(journeyStyle.borderBottomWidth);
+      const availableWidth = Math.max(0, chapterTrack.scrollWidth - journeyWindow.clientWidth);
+      const travel = journeyRect.height - topInset - bottomInset - journeyPin.offsetHeight;
+      // Finish just before the pin releases so the final chapter is visible at rest.
+      const position = clamp((stickyTop - journeyRect.top - topInset) / Math.max(1, travel * .94));
+      chapterTrack.style.setProperty('--journey-offset', (-availableWidth * position) + 'px');
+    } else {
+      chapterTrack.style.removeProperty('--journey-offset');
     }
 
     for (const visual of visuals) {
@@ -89,6 +112,8 @@
         visual.style.removeProperty('--move');
       }
       stage.removeAttribute('data-renderer');
+      stage.style.removeProperty('--hero-scroll');
+      stage.style.removeProperty('--hero-travel');
     } else {
       if (!heroRenderer) loadHero();
     }
@@ -125,7 +150,8 @@
     paused = !paused;
     updateMotion();
   });
-  preference.addEventListener('change', updateMotion);
+  if (preference.addEventListener) preference.addEventListener('change', updateMotion);
+  else if (preference.addListener) preference.addListener(updateMotion);
   addEventListener('scroll', queueDraw, { passive: true });
   addEventListener('resize', queueDraw);
   hero.addEventListener('pointermove', event => {
@@ -143,11 +169,14 @@
 
   nav.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link || !mobileNav.open) return;
+    if (!link || !mobileNav.open || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     mobileNav.open = false;
-    const target = document.querySelector(link.hash);
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    const destination = inPageLinks.find(item => item.link === link);
+    const target = destination && document.getElementById(destination.id);
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   });
   document.querySelector('.site-header').addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !mobileNav.open) return;

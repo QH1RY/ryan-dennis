@@ -1,0 +1,111 @@
+/* Real project photography and movement on the home page. */
+.brand-card-image, .chapter-image, .work-preview-image img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+.brand-card-image {position:absolute; inset:0; object-position:50% 49%}
+.game-motion .brand-card-image {object-position:50% 32%}
+.brand-motion::after {background:linear-gradient(145deg,transparent 56%,#081b3e78);opacity:.75}
+.motion-enabled .brand-card-image {
+  transform:translateY(calc(var(--move,0) * 5%)) scale(1.12)
+}
+.chapters article {position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:17.5rem}
+.chapter-image {position:absolute;inset:0;z-index:-2;object-position:center 45%}
+.chapters article::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#081b3efc,#081b3ee0 34%,#081b3e3b 80%)}
+.chapters article:first-child .chapter-image {object-position:center 22%}
+.chapter-copy {position:relative}
+.chapters .chapter-copy span {margin-bottom:.6rem;color:#d6e3ff}
+.chapter-copy h3 {margin-bottom:.55rem}
+.chapter-copy p {margin:0;max-width:36ch}
+.motion-enabled .chapter-image {transform:translateY(calc(var(--move,0) * 4%)) scale(1.10)}
+.motion-enabled .hero-stage:not([data-renderer="webgl"]) .hero-sculpture {
+  transform:translate(-50%,calc(-50% + var(--hero-travel,0px))) scale(calc(1 + var(--hero-scroll,0) * .08));
+  animation:hero-art-arrive 1s cubic-bezier(.22,.72,.24,1) both, hero-art-drift 10s 1s ease-in-out infinite;
+}
+.motion-enabled .hero-gridlines {transform:translateY(calc(var(--hero-travel,0px) * .38))}
+@keyframes hero-art-arrive {from {opacity:.4;rotate:-7deg} to {opacity:1;rotate:0deg}}
+@keyframes hero-art-drift {0%,100% {translate:0 0} 50% {translate:0 -.7rem}}
+@media (min-width:800px) and (min-height:721px) {
+  .motion-enabled .journey {height:calc(92vh + 26rem)}
+}
+@media (min-width:800px) and (max-width:1040px) {
+  .nav {gap:.85rem}
+  .nav a {font-size:.83rem}
+}
+@media (max-width:799px) {
+  .chapters article {min-height:15rem}
+  .hero-stage::after {background:linear-gradient(90deg,#081b3ef5,#081b3e9e 53%,#081b3e16 100%)}
+}
+.work-preview {margin-top:2.5rem}
+.work-preview-head {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.work-preview-head h3 {margin:0}
+.work-preview-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2vw,1.35rem)}
+.work-preview-card {position:relative;isolation:isolate;display:flex;align-items:end;min-width:0;min-height:12rem;aspect-ratio:5/4;overflow:hidden;border-radius:1.1rem .5rem 1.35rem .5rem;border:1px solid #c1d6ff66;padding:1rem 2.7rem 1rem 1rem;background:#102c65;text-decoration:none}
+.work-preview-image,.work-preview-card::after {position:absolute;inset:0;z-index:-2}
+.work-preview-card::after {content:"";z-index:-1;background:linear-gradient(0deg,#081b3efa,#081b3e8c 36%,transparent 69%)}
+.work-preview-card strong {font:800 clamp(1.1rem,2.25vw,1.6rem)/1.06 var(--display);text-wrap:balance}
+.work-preview-arrow {position:absolute;bottom:.8rem;right:.9rem;font-size:1.15rem;color:#ffb389}
+.work-preview-card:hover strong,.work-preview-card:focus-visible strong {text-decoration:underline}
+.motion-enabled .work-preview-image img {transform:scale(1.10) translateY(calc(var(--move,0) * 3%))}
+.work-preview-more {margin:1.1rem 0 0;font-size:.9rem}
+@media (max-width:650px) {
+  .work-preview-grid {grid-template-columns:1fr}
+  .work-preview-card {aspect-ratio:16/8;min-height:10rem}
+}
+
+/* Case study index and detail page. */
+.portfolio-page {background:#f3f6ff}
+.portfolio-nav {display:flex;align-items:center;gap:clamp(.8rem,3vw,2.25rem)}
+.portfolio-nav a {font-weight:700;text-decoration:none;font-size:.92rem}
+.portfolio-nav a[aria-current],.portfolio-nav a:hover {color:#b7ceff;text-decoration:underline}
+.portfolio-hero {padding:clamp(3rem,7vw,6.8rem) 0 clamp(2.8rem,5vw,5rem);background:radial-gradient(ellipse at 88% 12%,#193e82,transparent 66%),var(--grain),var(--navy);color:var(--ice)}
+.portfolio-hero .eyebrow,.portfolio-contact .eyebrow {color:#b7d0ff}
+.portfolio-hero h1 {font-size:clamp(3.3rem,10vw,9rem);text-transform:none;line-height:.9;margin:.35rem 0 1.25rem}
+.portfolio-hero h1 span {display:inline;color:#ff994f}
+.portfolio-lead {font-size:clamp(1rem,2vw,1.32rem);max-width:55ch;color:#e1eaff;line-height:1.5}
+.portfolio-index ol {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:2rem 0 0}
+.portfolio-index a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;padding:.75rem .85rem;border:1px solid #aec8ff55;border-radius:.65rem;background:#17376875;color:var(--ice);text-decoration:none;min-height:100%;line-height:1.25;font-size:.91rem}
+.portfolio-index a:hover {background:#254e8b;border-color:#b7d0ff}
+.portfolio-number {font:700 .9rem/1 var(--mono);letter-spacing:.05em;color:#ffad79}
+.portfolio-cases {max-width:1220px}
+.portfolio-case {padding:clamp(3rem,7vw,6.3rem) 0;border-bottom:1px solid #18386740}
+.portfolio-case:last-child {border-bottom:0}
+.portfolio-case-head {display:grid;grid-template-columns:auto 1fr;align-items:start;gap:clamp(.7rem,2vw,1.4rem);margin-bottom:clamp(1.3rem,3vw,2.3rem)}
+.portfolio-case-head .portfolio-number {color:#184c9c;border-top:2px solid #1d60ce;padding-top:.58rem;margin-top:.15rem}
+.portfolio-case-head .eyebrow {color:#164483;margin-bottom:.55rem}
+.portfolio-case h2 {font-size:clamp(2.2rem,5.2vw,4.7rem);line-height:.98;letter-spacing:-.054em;margin:0;text-wrap:balance}
+.portfolio-case-layout {display:grid;align-items:start;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,4rem)}
+.portfolio-story {border-top:2px solid #1359d1;padding:1.1rem 0 0}
+.portfolio-story h3 {margin:0 0 .28rem;font-size:1.23rem;line-height:1.15}
+.portfolio-story p {color:#283f5c;margin:0 0 1.1rem;font-size:1rem;max-width:58ch}
+.portfolio-story p:last-child {margin-bottom:0}
+.case-more a {font-weight:700;color:#154887}
+.portfolio-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,1.55rem);margin-top:clamp(1.3rem,3vw,2.5rem)}
+.portfolio-image {margin:0;min-width:0}
+.portfolio-image a {display:block;border-radius:.9rem .45rem 1.4rem .45rem;overflow:hidden;background:#0e2554;aspect-ratio:4/3}
+.portfolio-image img {display:block;width:100%;height:100%;object-fit:cover}
+.portfolio-image.portrait img {object-fit:contain}
+.portfolio-gallery .portfolio-image a {aspect-ratio:16/10}
+.portfolio-gallery .portfolio-image.portrait a {aspect-ratio:1/1}
+.portfolio-image figcaption {font:.81rem/1.4 var(--mono);color:#3c5272;margin-top:.55rem}
+.portfolio-image a:hover img {filter:brightness(1.08)}
+.portfolio-contact {padding:clamp(2.8rem,6vw,5.2rem) 0;background:radial-gradient(ellipse at 90% 20%,#184b9f,transparent 75%),var(--navy);color:var(--ice)}
+.portfolio-contact h2 {font-size:clamp(2.25rem,5vw,4.3rem);line-height:1.03;letter-spacing:-.05em}
+@media (max-width:900px) {
+  .portfolio-index ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:670px) {
+  .portfolio-case-layout {grid-template-columns:1fr}
+  .portfolio-case h2 {text-wrap:initial}
+  .portfolio-nav {gap:.8rem}
+  .portfolio-nav a {font-size:.79rem}
+  .portfolio-page .brand {font-size:1.06rem}
+}
+@media (max-width:360px) {
+  .portfolio-index ol {grid-template-columns:1fr}
+  .portfolio-page .nav-wrap {gap:.35rem}
+  .portfolio-nav {gap:.55rem}
+}
+/* Give the full interface viewport room, rather than cropping the UI. */
+#cruise-quiz .portfolio-case-layout .portfolio-image img,
+#iress-adviser-challenge .portfolio-gallery .portfolio-image:last-child img {object-fit:contain}
+#cruise-quiz .portfolio-case-layout .portfolio-image a {aspect-ratio:16/9}
