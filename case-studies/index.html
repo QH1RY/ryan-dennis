@@ -15,6 +15,29 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/portfolio.css" />
+<style>
+.rd-spiral[hidden]{display:none!important}
+.rd-spiral{margin:2.6rem 0 1rem;border:1px solid #aec8ff55;border-radius:1.25rem;background:radial-gradient(ellipse at 50% 48%,#214c82,#081b3e 75%);padding:clamp(.85rem,2.5vw,2rem);color:#e1eaff;overflow:hidden}
+.rd-spiral h2{font-size:clamp(1.65rem,3vw,2.6rem);margin:0 0 .4rem;letter-spacing:-.04em}
+.rd-spiral p{margin:.45rem 0;font-size:.95rem;color:#d0e0ff}
+.rd-spiral-stage{position:relative;height:clamp(320px,50vw,540px);overflow:hidden;perspective:950px;isolation:isolate;touch-action:pan-y;cursor:grab;outline-offset:4px;background:radial-gradient(ellipse at center,#477cb62b,transparent 68%)}
+.rd-spiral-stage:active{cursor:grabbing}
+.rd-spiral-stage::before{content:"";position:absolute;top:8%;bottom:8%;left:50%;width:1px;background:linear-gradient(transparent,#95baff88,transparent);pointer-events:none}
+.rd-spiral-card{position:absolute;left:50%;top:50%;width:clamp(145px,34%,310px);margin:0;padding:0;border:1px solid #b8d3ff88;border-radius:.8rem;overflow:hidden;background:#102c65;color:white;text-decoration:none;box-shadow:0 12px 35px #030c2066;transform-origin:center;will-change:transform;display:block}
+.rd-spiral-card img{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;pointer-events:none}
+.rd-spiral-card span{display:block;padding:.65rem .75rem;font-size:clamp(.72rem,1.5vw,.98rem);font-weight:700;line-height:1.2}
+.rd-spiral-card:focus-visible,.rd-spiral button:focus-visible,.rd-spiral input:focus-visible{outline:3px solid #ffad79;outline-offset:3px}
+.rd-spiral-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center;margin-top:.6rem}
+.rd-spiral-controls button,.rd-spiral-toggle{background:#173768;color:#fff;border:1px solid #aec8ff99;padding:.65rem 1rem;border-radius:.5rem;cursor:pointer;font:inherit}
+.rd-spiral-controls input{width:min(40%,200px);accent-color:#ffad79}
+.rd-spiral-status{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+.rd-spiral[data-static] .rd-spiral-stage{display:flex;gap:.8rem;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;perspective:none;padding:.8rem .2rem;touch-action:auto;cursor:auto}
+.rd-spiral[data-static] .rd-spiral-stage::before{display:none}
+.rd-spiral[data-static] .rd-spiral-card{position:relative;inset:auto;flex:0 0 min(72%,280px);width:auto;transform:none!important;opacity:1!important;scroll-snap-align:start;will-change:auto}
+.rd-spiral[data-static] .rd-spiral-controls{display:none}
+@media(max-width:670px){.rd-spiral-stage{height:365px}.rd-spiral-card{width:46%;max-width:190px}.rd-spiral-controls{gap:.45rem}.rd-spiral-controls button{padding:.55rem .75rem}}
+@media(prefers-reduced-motion:reduce){.rd-spiral-card{will-change:auto}}
+</style>
 </head>
 <body class="portfolio-page">
   <a class="skip" href="#case-content">Skip to content</a>
@@ -30,6 +53,13 @@
       <p class="eyebrow">Selected work · Ryan Dennis</p>
       <h1>Case studies<span>.</span></h1>
       <p class="portfolio-lead">From a football challenge beside the pitch to a photo studio inside LinkedIn HQ. See what each client needed, what we built and how guests took part.</p>
+      <section class="rd-spiral" aria-labelledby="rd-spiral-title" hidden>
+<h2 id="rd-spiral-title">Explore the work<span style="color:#ffad79">.</span></h2>
+<p>Drag sideways, use the arrows or focus the gallery and scroll to rotate. Select a project to read its story.</p>
+<div class="rd-spiral-stage" tabindex="0" role="group" aria-label="Interactive project spiral"></div>
+<div class="rd-spiral-controls"><button type="button" data-prev aria-label="Previous project">←</button><input type="range" min="0" max="7" step="1" value="0" aria-label="Gallery position"><button type="button" data-next aria-label="Next project">→</button><span class="rd-spiral-status" aria-live="polite"></span></div>
+<button type="button" class="rd-spiral-toggle" aria-pressed="false">Use static gallery</button>
+</section>
       <nav aria-label="Jump to a project" class="portfolio-index"><ol><li><a href="#walkers-football"><span class="portfolio-number">01</span><strong>Walkers Football Challenge</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#ebay-magazine-box"><span class="portfolio-number">02</span><strong>eBay Red Magazine Box</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#cruise-quiz"><span class="portfolio-number">03</span><strong>Cruise.co.uk QR Quiz</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#iress-adviser-challenge"><span class="portfolio-number">04</span><strong>Iress Adviser Challenge</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#tripadvisor-magazine-box"><span class="portfolio-number">05</span><strong>Tripadvisor Magazine Box</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#tripadvisor-paris"><span class="portfolio-number">06</span><strong>Tripadvisor × Abu Dhabi in Paris</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#live-oman-oxford-street"><span class="portfolio-number">07</span><strong>LIVE OMAN Magazine Box</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li><li><a href="#linkedin-project"><span class="portfolio-number">08</span><strong>LinkedIn HQ Portrait Studio</strong><span aria-hidden="true">↘&#xfe0e;</span></a></li></ol></nav>
     </div></section>
     <div class="container portfolio-cases">
@@ -101,5 +131,115 @@
     <section class="portfolio-contact"><div class="container"><p class="eyebrow">Your next project</p><h2>Have something in mind?</h2><a href="/#contact" class="button">Talk through the brief</a></div></section>
   </main>
   <footer><div class="container footer-wrap"><p>Ryan Dennis · London, UK</p><a href="/">Back to the homepage</a></div></footer>
+<script>
+(() => {
+  const root = document.querySelector('.rd-spiral');
+  const stage = root.querySelector('.rd-spiral-stage');
+  const range = root.querySelector('input');
+  const status = root.querySelector('.rd-spiral-status');
+  const toggle = root.querySelector('.rd-spiral-toggle');
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const articles = [...document.querySelectorAll('.portfolio-case')];
+  if (!articles.length) return;
+  const cards = articles.map(article => {
+    const source = article.querySelector('.portfolio-case-layout img');
+    const heading = article.querySelector('h2');
+    const card = document.createElement('a');
+    card.className = 'rd-spiral-card';
+    card.href = '#' + article.id;
+    const image = document.createElement('img');
+    image.src = source.getAttribute('src');
+    image.alt = '';
+    image.width = 480; image.height = 300;
+    image.loading = 'lazy'; image.decoding = 'async'; image.draggable = false;
+    const title = document.createElement('span');
+    title.textContent = heading.textContent;
+    card.append(image,title); stage.append(card);
+    return card;
+  });
+  const max = cards.length - 1;
+  range.max = max;
+  let target=0, position=0, raf=0, paused=false, drag=null, suppressClick=false, visible=true;
+  const clamp = n => Math.max(0,Math.min(max,n));
+  const isStatic = () => mq.matches || paused;
+  function draw(){
+    raf=0;
+    if(isStatic() || !visible) return;
+    position += (target-position)*.14;
+    if(Math.abs(target-position)<.002) position=target;
+    const radius=Math.min(stage.clientWidth*.30,300);
+    const pitch=Math.min(stage.clientHeight*.18,87);
+    cards.forEach((card,i)=>{
+      const delta=i-position, angle=delta*1.13;
+      const x=Math.sin(angle)*radius;
+      const depth=(Math.cos(angle)-1)*175;
+      const y=delta*pitch;
+      const opacity=Math.max(0,1-Math.abs(delta)*.21);
+      card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+depth+'px) rotateY('+(-Math.sin(angle)*22)+'deg)';
+      card.style.zIndex=String(100-Math.round(Math.abs(delta)*10));
+      card.style.opacity=String(opacity);
+      card.style.pointerEvents=Math.abs(delta)>2.6?'none':'auto';
+      card.tabIndex=i===Math.round(target)?0:-1;
+    });
+    if(position!==target) queue();
+  }
+  function queue(){if(!raf && !isStatic() && visible) raf=requestAnimationFrame(draw);}
+  function set(n){
+    target=clamp(n);range.value=Math.round(target);
+    const i=Math.round(target);
+    status.textContent=(i+1)+' / '+cards.length;
+    queue();
+  }
+  function mode(){
+    root.toggleAttribute('data-static',isStatic());
+    toggle.textContent=isStatic()?'Use spiral gallery':'Use static gallery';
+    toggle.disabled=mq.matches;
+    toggle.setAttribute('aria-pressed',String(isStatic()));
+    if(isStatic()){
+      cancelAnimationFrame(raf);raf=0;
+      cards.forEach(c=>{c.removeAttribute('style');c.tabIndex=0;});
+    }else{stage.scrollLeft=0;position=target;queue();}
+  }
+  root.querySelector('[data-prev]').onclick=()=>set(Math.round(target)-1);
+  root.querySelector('[data-next]').onclick=()=>set(Math.round(target)+1);
+  range.oninput=()=>set(Number(range.value));
+  toggle.onclick=()=>{paused=!paused;mode();};
+  stage.addEventListener('keydown',e=>{
+    if(isStatic())return;
+    if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+      e.preventDefault();set(e.key==='Home'?0:e.key==='End'?max:Math.round(target)+(e.key==='ArrowRight'?1:-1));
+      if(e.target!==stage)cards[Math.round(target)].focus({preventScroll:true});
+    }
+  });
+  stage.addEventListener('wheel',e=>{
+    if(isStatic()||!stage.contains(document.activeElement)||e.ctrlKey)return;
+    const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if((delta<0&&target===0)||(delta>0&&target===max))return;
+    e.preventDefault();set(target+delta*(e.deltaMode===1?.045:.005));
+  },{passive:false});
+  stage.addEventListener('pointerdown',e=>{
+    if(isStatic()||e.button!==0)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:target,moved:false};
+    suppressClick=false;
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)){
+      drag.moved=true;stage.setPointerCapture(e.pointerId);suppressClick=true;
+    }
+    if(drag.moved)set(drag.start-dx/90);
+  });
+  function end(e){if(!drag||drag.id!==e.pointerId)return;if(drag.moved)set(Math.round(target));drag=null;}
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',end);
+  stage.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
+  stage.addEventListener('focusin',e=>{const i=cards.indexOf(e.target);if(i>=0&&!isStatic())set(i);});
+  if(mq.addEventListener)mq.addEventListener('change',mode);else mq.addListener(mode);
+  if('ResizeObserver'in window)new ResizeObserver(queue).observe(stage);else addEventListener('resize',queue);
+  if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)queue();}).observe(root);
+  root.hidden=false;set(0);mode();
+})();
+</script>
 </body>
 </html>
